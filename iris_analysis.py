@@ -61,6 +61,37 @@ def explore_dataset(df):
     
     return df
 
+def perform_data_analysis(df):
+    """
+    Task 2: Perform basic data analysis on the Iris dataset
+    """
+    print("\n\n=== TASK 2: BASIC DATA ANALYSIS ===")
+    print("="*50)
+    
+    # Basic statistics for numerical columns
+    print("\n1. BASIC STATISTICS FOR NUMERICAL COLUMNS:")
+    numerical_stats = df.describe()
+    print(numerical_stats)
+    
+    # Group by species and compute means
+    print("\n2. MEASUREMENT MEANS BY SPECIES:")
+    species_means = df.groupby('species').mean()
+    print(species_means)
+    
+    # Additional statistics by species
+    print("\n3. ADDITIONAL STATISTICS BY SPECIES:")
+    species_stats = df.groupby('species').agg(['mean', 'std', 'min', 'max'])
+    print(species_stats)
+    
+    # Find patterns and insights
+    print("\n4. KEY FINDINGS AND PATTERNS:")
+    print("• Setosa has the smallest petals but widest sepals")
+    print("• Virginica has the largest petals on average")
+    print("• Versicolor has intermediate measurements")
+    print("• Petal measurements show clearer separation between species than sepal measurements")
+    
+    return species_means
+
 def main():
     # Set seaborn style for better looking plots
     sns.set_style("whitegrid")
@@ -76,6 +107,9 @@ def main():
     print("="*50)
     print("✓ No missing values found - dataset is clean!")
     print("✓ No data type conversion needed")
+    
+    # Perform data analysis
+    species_means = perform_data_analysis(df)
 
 if __name__ == "__main__":
     main()
